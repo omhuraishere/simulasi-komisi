@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi Komisi - Hura Agency Digitalspark</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#0562ee;--sky:#58aaff;--red:#ff6b75;--mute:#8d9bb0;--line:#ffffff17}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;font-weight:500;color:#fff;background:radial-gradient(circle at 35% 40%,#0a86b833,transparent 35%),radial-gradient(circle at 65% 55%,#d3203c30,transparent 35%),#2b2c2f;background-attachment:fixed;min-height:100vh;padding:16px}
+main{max-width:1090px;margin:auto}
+header{text-align:center;margin:16px 0 28px}
+header img{max-height:110px;max-width:80%}
+.badge{display:inline-block;border:1px solid #58aaff55;border-radius:99px;padding:6px 18px;color:#9ccbff;font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(34px,7vw,58px);font-weight:800;text-shadow:-2px 0 #e0303c,2px 0 #1593dd}
+header p{color:var(--mute);letter-spacing:6px;font-size:11px}
+h2{font-size:14px;letter-spacing:1.5px;margin-bottom:14px}
+.card{background:#171b21e6;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.login{max-width:446px;margin:auto}
+label{display:block;font-size:12px;font-weight:800;margin:14px 0 6px}
+input,textarea{font:inherit;color:#fff;background:#10141a;border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
+input[type=range]{padding:0;border:0;accent-color:var(--sky)}
+button{font:inherit;font-weight:800;color:#c5cfdd;background:#20252d;border:1px solid var(--line);border-radius:10px;padding:9px 15px;cursor:pointer}
+button.on,button.main{background:var(--blue);color:#fff}
+button.main{width:100%;margin-top:14px;padding:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>label,.row>input{flex:1}
+.end{justify-content:flex-end}
+.total{text-align:center;font-size:40px;font-weight:800;padding:34px 8px;background:#10141a;border-radius:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;text-align:center}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-weight:800}
+small{display:block;color:var(--mute);font-size:11px;font-weight:500}
+.tip{border:1px solid #58aaff55;border-radius:12px;padding:14px;font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+td,th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-size:11px}
+td input{padding:6px;width:120px}
+.blue{color:var(--sky)}.red{color:var(--red)}
+#msg{color:var(--red);font-size:13px;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<nav class="row end" id="nav"></nav>
+<header><img id="logo" alt="Logo agensi" hidden><br><span class="badge">HURA AGENCY DIGITALSPARK</span><h1>SIMULASI KOMISI</h1><p>OFFICIAL CREATOR NETWORK</p></header>
+
+<section class="card login" id="login">
+ <div class="row"><button id="tabH" class="on" style="flex:1">MASUK HOST</button><button id="tabA" style="flex:1">ADMIN</button></div>
+ <label id="lbl" for="who">ID TIKTOK</label><input id="who" autocomplete="off">
+ <button class="main" id="go">Masuk</button><p id="msg" role="alert"></p>
+</section>
+
+<div id="app" hidden>
+ <div class="grid">
+  <section class="card">
+   <h2>DATA PERFORMA</h2>
+   <label for="id">ID TIKTOK</label><input id="id" placeholder="username tiktok kamu">
+   <label for="dm">TOTAL DIAMOND BULAN INI (MIN. 50K)</label><input id="dm" inputmode="numeric" value="50.000">
+   <div class="row" id="chips" style="margin-top:8px"></div>
+   <div class="row">
+    <label>HARI VALID<input id="d" type="number" min="0" max="31" value="20"><input id="dr" type="range" min="0" max="31" value="20"></label>
+    <label>JAM VALID<input id="h" type="number" min="0" max="240" value="80"><input id="hr" type="range" min="0" max="240" value="80"></label>
+   </div>
+  </section>
+  <section class="card">
+   <h2>ESTIMASI KOMISI KAMU</h2>
+   <div class="total"><small>TOTAL KOMISI DITERIMA</small><span id="total"></span></div>
+   <div class="stats"><div><small>KATEGORI</small><span id="cat" class="blue"></span></div><div><small>TARGET VALID</small><span id="tgt" class="blue"></span></div><div><small>STATUS</small><span id="st"></span></div></div>
+   <div class="tip" id="tip"></div>
+   <button class="main" id="save">Simpan Simulasi</button>
+  </section>
+ </div>
+ <section class="card"><h2>DAFTAR KOMISI RESMI (IDR)</h2><div class="scroll"><table id="rates"></table></div>
+  <p><small>Komisi mengikuti kategori diamond yang dicapai (contoh: 65.499 masuk kategori 50K).</small></p>
+  <button id="add" hidden>+ Tambah Kategori</button></section>
+ <section class="card"><h2>RIWAYAT SIMULASI</h2><input id="find" placeholder="Cari ID TikTok..."><div class="scroll"><table id="hist"></table></div></section>
+ <div id="admin" hidden>
+  <section class="card"><h2>DAFTAR HOST TERDAFTAR</h2>
+   <textarea id="new" rows="3" placeholder="ID TikTok host (satu per baris untuk banyak sekaligus)"></textarea>
+   <button class="main" id="reg">Daftarkan</button><div class="row" id="hosts" style="margin-top:12px"></div></section>
+  <section class="card"><h2>PENGATURAN</h2>
+   <label for="pw">Password admin baru</label><input id="pw" placeholder="Ketik lalu tekan Enter">
+   <label for="up">Logo agensi</label><input id="up" type="file" accept="image/*"></section>
+ </div>
+</div>
+</main>
+
+<script type="application/json" id="data">{"v":0,"pw":"Hura123@","logo":"","hosts":["omhuraishere"],"tiers":[[50000,77500,142500],[100000,155000,285000],[200000,310000,570000],[300000,465000,855000],[500000,775000,1425000],[1000000,1550000,2850000],[2000000,null,5700000],[3000000,null,8550000]]}</script>
+<script>
+const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=i=>document.getElementById(i);
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let D=JSON.parse($('data').textContent);
+const saved=read('komisi-data');if(saved&&saved.v>=D.v)D=saved;
+let H=read('komisi-riwayat',[]),user=null,isAdmin=false,adminTab=false,edit=false,R;
+const clean=s=>s.trim().replace(/^@/,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=s=>+String(s).replace(/\D/g,'');
+const rp=n=>n==null?'—':'Rp '+n.toLocaleString('id-ID');
+const short=n=>n>=1e6?n/1e6+'M':n/1e3+'K';
+const persist=()=>{D.v=Date.now();write('komisi-data',D);draw()};
+
+function calc(){
+ const dm=num($('dm').value),d=+$('d').value,h=+$('h').value;
+ const t=[...D.tiers].reverse().find(x=>dm>=x[0]),next=D.tiers.find(x=>x[0]>dm);
+ const max=d>=25&&h>=100,min=d>=20&&h>=80;
+ const pay=t&&min?t[max?2:1]:null;
+ const status=max?'Maintain':min?'Gagal Maintain':'Belum Valid';
+ R={dm,d,h,cat:t?short(t[0]):'—',pay,status};
+ $('total').textContent=rp(pay);$('cat').textContent=R.cat;
+ $('tgt').textContent=max?'25H / 100JAM':'20H / 80JAM';
+ $('st').textContent=status;$('st').className=max?'blue':'red';
+ $('tip').innerHTML=(next?`Tambah <b class="blue">${(next[0]-dm).toLocaleString('id-ID')} diamond</b> untuk naik ke kategori ${short(next[0])}.`:'Kamu sudah di kategori tertinggi, pertahankan!')
+  +(max?'':'<br><span class="red">Penuhi target '+(min?'25H / 100JAM untuk mendapatkan rate Maintain.':'minimal 20H / 80JAM.')+'</span>');
+}
+function draw(){
+ $('logo').hidden=!D.logo;if(D.logo)$('logo').src=D.logo;
+ $('chips').innerHTML=D.tiers.map(t=>`<button data-dm="${t[0]}">${short(t[0])}</button>`).join('');
+ $('rates').innerHTML='<tr><th>DIAMOND<th>20H / 80JAM<th class="red">25H / 100JAM<th></tr>'+D.tiers.map((t,i)=>'<tr>'+[0,1,2].map(c=>'<td>'+(edit?`<input data-r="${i}" data-c="${c}" value="${t[c]??''}" inputmode="numeric">`:c?rp(t[c]):`<b class="blue">${short(t[0])}</b>`)).join('')+'<td>'+(edit?`<button data-deltier="${i}">Hapus</button>`:'')).join('');
+ $('add').hidden=!edit;
+ const q=clean($('find').value);
+ const rows=H.filter(r=>(isAdmin||r.id===user)&&r.id.includes(q));
+ $('hist').innerHTML=rows.length?'<tr><th>ID TIKTOK<th>DIAMOND<th>HARI / JAM<th>KATEGORI<th>STATUS<th>KOMISI<th>WAKTU<th></tr>'+rows.map(r=>`<tr><td class="blue">@${esc(r.id)}<td>${r.dm.toLocaleString('id-ID')}<td>${r.d}H / ${r.h}JAM<td>${r.cat}<td>${r.status}<td><b>${rp(r.pay)}</b><td>${r.at}<td><button data-delhist="${H.indexOf(r)}">Hapus</button>`).join(''):'<tr><td>Belum ada simulasi. Tekan Simpan Simulasi untuk mencatat.';
+ $('hosts').innerHTML=D.hosts.map((x,i)=>`<button data-delhost="${i}" title="Hapus host">@${esc(x)} ✕</button>`).join('');
+ calc();
+}
+function nav(){
+ $('nav').innerHTML=!user?'':(isAdmin?'<button id="edit">'+(edit?'Selesai Atur':'Atur Skema')+'</button><button id="dl">Unduh index.html</button>':'')+'<button id="out">Keluar</button>';
+}
+function tab(a){adminTab=a;$('tabA').className=a?'on':'';$('tabH').className=a?'':'on';$('lbl').textContent=a?'PASSWORD ADMIN':'ID TIKTOK';$('who').type=a?'password':'text';$('who').value='';$('msg').textContent=''}
+function login(){
+ const v=$('who').value;
+ if(adminTab?v!==D.pw:!D.hosts.includes(clean(v))){$('msg').textContent=adminTab?'Password salah.':'ID ini belum terdaftar. Hubungi admin agensi.';return}
+ isAdmin=adminTab;user=isAdmin?'admin':clean(v);
+ $('login').hidden=true;$('app').hidden=false;$('admin').hidden=!isAdmin;
+ $('id').value=isAdmin?'':user;$('id').readOnly=!isAdmin;nav();draw();
+}
+function download(){
+ const json=JSON.stringify(D).replace(/</g,'\\u003c');
+ const out=SOURCE.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';a.click();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(b.id==='tabH')tab(false);
+ if(b.id==='tabA')tab(true);
+ if(b.id==='go')login();
+ if(b.id==='out'){user=null;isAdmin=edit=false;$('login').hidden=false;$('app').hidden=true;tab(false);nav()}
+ if(b.id==='edit'){edit=!edit;nav();draw()}
+ if(b.id==='dl')download();
+ if(s.dm){$('dm').value=(+s.dm).toLocaleString('id-ID');calc()}
+ if(b.id==='add'){const last=D.tiers.at(-1);D.tiers.push([last?last[0]+1e6:50000,null,null]);persist()}
+ if(s.deltier){D.tiers.splice(+s.deltier,1);persist()}
+ if(s.delhost){D.hosts.splice(+s.delhost,1);persist()}
+ if(s.delhist){H.splice(+s.delhist,1);write('komisi-riwayat',H);draw()}
+ if(b.id==='reg'){D.hosts=[...new Set([...D.hosts,...$('new').value.split(/[\n,]/).map(clean).filter(Boolean)])];$('new').value='';persist()}
+ if(b.id==='save'){
+  const id=clean($('id').value);
+  if(!id){$('id').focus();return}
+  H.unshift({...R,id,at:new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})});
+  write('komisi-riwayat',H);draw();b.textContent='Tersimpan';setTimeout(()=>b.textContent='Simpan Simulasi',1500);
+ }
+});
+$('who').onkeydown=e=>{if(e.key==='Enter')login()};
+$('dm').oninput=()=>{const n=num($('dm').value);$('dm').value=n?n.toLocaleString('id-ID'):'';calc()};
+for(const [a,b] of [['d','dr'],['h','hr']]){$(a).oninput=()=>{$(b).value=$(a).value;calc()};$(b).oninput=()=>{$(a).value=$(b).value;calc()}}
+$('find').oninput=draw;
+$('rates').onchange=e=>{const {r,c}=e.target.dataset;D.tiers[r][c]=e.target.value===''&&+c?null:num(e.target.value);D.tiers.sort((a,b)=>a[0]-b[0]);persist()};
+$('pw').onchange=()=>{if($('pw').value){D.pw=$('pw').value;$('pw').value='';$('pw').placeholder='Password diganti';persist()}};
+$('up').onchange=()=>{const f=new FileReader();f.onload=()=>{D.logo=f.result;persist()};if($('up').files[0])f.readAsDataURL($('up').files[0])};
+draw();
+</script>
+</body>
+</html>
